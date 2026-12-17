@@ -1,0 +1,125 @@
+.deck-signature { position: relative; width: 74%; filter: drop-shadow(0 4px 9px #061310b3); }
+.portrait-slide { background: radial-gradient(ellipse at 45% 30%,#7a9f8e,#314e47 48%,#152d2c 85%); }
+.portrait-slide .hero-portrait { width: 100%; height: 97%; right: 0; object-position: bottom center; }
+.page-handle:not([hidden]) {
+  position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0;
+  background: transparent; border: 0; border-radius: inherit; cursor: grab; touch-action: pan-y pinch-zoom;
+}
+/* The cover recedes to the fold; its reverse side rolls across the portrait. */
+@property --page-progress { syntax: "<number>"; inherits: true; initial-value: 0; }
+.hero-figure { width: min(100%, 363px); justify-self: center; margin: 0; }
+.hero-figure::before { inset: 1.05rem .75rem 3.4rem .8rem; border-radius: 23px; transform: rotate(-4deg); }
+.profile-deck .glass-pad { aspect-ratio: 5 / 6.65; border-radius: 22px; --p: var(--page-progress, 0); }
+.deck-track { overflow: hidden; border-radius: inherit; }
+.signature-slide {
+  z-index: 1; background: radial-gradient(ellipse at 60% 40%,#264e45,#142c2b 50%,#0a1d1d 90%);
+  clip-path: polygon(0 0,calc(100% - var(--p)*111%) 0,calc(100% - var(--p)*100%) 100%,0 100%);
+}
+.paper-fold {
+  position: absolute; inset-block: -3%; z-index: 2; pointer-events: none;
+  left: calc(100% - var(--p)*105.5%); width: calc(17% * sin(var(--p)*180deg));
+  transform: skewX(calc(5deg * var(--p))) translateX(-7%); transform-origin: center;
+  background: linear-gradient(90deg,#5e7369 0%,#cbd7c9 10%,#f1eee0 27%,#d1d5c4 46%,#8caa99 84%,#637b71 99%);
+  filter: drop-shadow(5px 1px 6px #03131380);
+}
+.filaments { position: absolute; inset: 0; width: 100%; height: 100%; color: #a4cdb1; opacity: .54; }
+.filaments g { transform-origin: 50% 50%; }
+.deck-signature { width: 77%; filter: drop-shadow(0 3px 5px #03140d); }
+.deck-hint { display: flex; justify-content: center; align-items: center; gap: .6rem; margin-top: .9rem; font-size: .86rem; color: var(--muted); }
+.deck-hint[hidden] { display: none; }
+.swipe-gesture { color: #d5d9b7; flex: none; }
+.photo-copy { border-radius: 4px; cursor: grab; }
+.photo-copy:active { cursor: grabbing; }
+.photo-download { color: var(--ink); font-weight: 650; text-underline-offset: .2em; }
+.photo-tools small { display: block; font-size: .8rem; color: var(--muted); }
+.drag-photo-hint { display: none; }
+@media (any-hover:hover) and (any-pointer:fine) { .drag-photo-hint { display: inline; } }
+.photo-actions > div { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin-top: .3rem; }
+.photo-actions :is(a, button) { font: inherit; font-size: .87rem; font-weight: 650; color: #ceeddd; text-decoration: underline; text-underline-offset: .19em; }
+.photo-clipboard { border: 0; background: none; padding: 0; cursor: pointer; }
+.photo-status:empty { display: none; }
+.photo-tools .photo-copy { flex: none; user-select: auto; -webkit-user-drag: element; }
+@media (hover: hover) and (pointer: fine) {
+  .glass-pad[data-portrait] .page-handle { pointer-events: none; }
+  .glass-pad[data-portrait] .hero-portrait { pointer-events: auto; cursor: grab; user-select: auto; -webkit-user-drag: element; }
+}
+
+.passport-viewer { width: min(92vw, 27rem); max-height: 92dvh; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; color: var(--ink); background: #152d25; }
+.passport-viewer img { width: 100%; height: auto; max-height: 66dvh; object-fit: contain; cursor: grab; }
+.passport-viewer::backdrop { background: #05120fe6; }
+.passport-viewer small { display: block; margin-top: .6rem; }
+@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-style:normal;font-weight:200 800;font-display:swap}
+:root{--muted:var(--dim);--line:var(--rule)}
+.hero-figure{width:min(84%,402px);height:auto;aspect-ratio:auto;min-height:0;align-self:center;overflow:visible;padding:0;margin:40px auto;position:relative}
+.hero-figure:before{content:"";position:absolute;inset:3% 1% 9% 0;z-index:-1;background:linear-gradient(130deg,#dcc4914d,#36574955);border:1px solid #ebca8850}
+.profile-deck{position:relative;isolation:isolate}
+.glass-pad{position:relative;user-select:none;touch-action:pan-y pinch-zoom;border:1px solid #c9b884a1;box-shadow:0 22px 50px #070f0c88;transition:--page-progress .68s cubic-bezier(.28,.64,.29,1),transform .25s}
+.glass-pad.turning{transition:none}
+.glass-pad:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;opacity:0;background:radial-gradient(circle 140px at var(--gx) var(--gy),#ffdc9655,transparent);transition:opacity .25s}
+.glass-pad:hover:after{opacity:1}
+.deck-track,.deck-slide{position:absolute;inset:0}
+.deck-slide{display:grid;place-items:center;overflow:hidden}
+.deck-slide .hero-portrait{position:absolute;bottom:0;object-fit:contain;z-index:0}
+.hero-figure:hover img{transform:none}
+.deck-signature{height:auto;stroke:none;fill:none}
+.filaments{stroke:none}
+.page-handle:focus-visible{outline-offset:-7px}
+.photo-tools:not([hidden]){margin-top:16px;display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:#14231ff5;border:1px solid var(--rule)}
+.hero-figure .photo-copy{position:static;width:52px;height:auto;aspect-ratio:35/45;z-index:0}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.viewer-bar h2{font-size:2rem;margin:0}
+.viewer-close{padding:8px;color:var(--gold)}
+.passport-viewer{color:var(--white)}
+.facts .wrap>div{position:relative}
+.facts svg{overflow:visible}
+.tassel{transform-origin:29px 13px;animation:swingTassel 4s ease-in-out infinite}
+.windows{animation:illuminate 4s ease-in-out infinite}
+.steam{animation:riseSmoke 2.7s ease-out infinite}
+.bars path{transform-origin:center 24px;animation:meter 3.3s ease-in-out infinite;stroke-width:2.3}
+.bars path:nth-child(2){animation-delay:.19s}.bars path:nth-child(3){animation-delay:.38s}
+@keyframes swingTassel{0%,65%,100%{transform:rotate(0)}20%{transform:rotate(-28deg)}40%{transform:rotate(18deg)}55%{transform:rotate(-9deg)}}
+@keyframes illuminate{0%,85%,100%{opacity:.45}32%,60%{stroke:#fff7dc;filter:drop-shadow(0 0 3px #fcca6b)}}
+@keyframes riseSmoke{0%{transform:translate(0,1px);opacity:0}35%{opacity:.9}100%{transform:translate(3px,-6px);opacity:0}}
+@keyframes meter{0%,65%,100%{transform:scaleY(1)}20%{transform:scaleY(.28)}42%{transform:scaleY(1.18);stroke:#ffefac}}
+#work,#education,#experience{font-family:Manrope,Inter,sans-serif}
+#work h2,#experience h2,#education h2{font:600 clamp(2.6rem,4.55vw,4.35rem)/1.08 Manrope,Inter,sans-serif;letter-spacing:-.058em}
+#work h3,#education h3,#experience h3{font:650 clamp(1.45rem,2.05vw,2rem)/1.24 Manrope,Inter,sans-serif;letter-spacing:-.035em}
+#work p:not(.eyebrow),.entries p{font-weight:450;line-height:1.8}
+.entries p,.entries dd{font-size:1.05rem}
+#experience .entries{border-left:1px solid #adc6b349;padding-left:32px}
+#experience article{position:relative}
+#experience article:before{content:"";position:absolute;left:-38px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px #d6b87f12,0 0 16px #d6b87f66}
+#experience article+article:before{top:40px}
+#experience .via{font-size:.65em;font-weight:500;letter-spacing:0;color:var(--dim)}
+#education h3{display:flex;align-items:flex-start;gap:14px}
+#education h3 svg{width:1em;height:1em;color:var(--gold);margin-top:.12em;stroke-width:1.5}
+.schools .meta{margin:8px 0 0;font-weight:550}
+#education article:hover svg,.facts .wrap>div:hover svg{animation:floatIcon .65s ease-in-out}
+.book-cover{perspective:850px}
+.book-card:hover img,.book-card:focus-visible img{transform:rotateY(-17deg) rotateZ(-3deg) translateY(-6px);filter:drop-shadow(9px 14px 9px #0009)}
+.book-card:focus-visible .book-title,.book-card:hover .book-title{color:var(--gold)}
+.book-cover,.project figure{position:relative}
+.book-cover:after,.project figure:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 31%,#faf1c52b 47%,transparent 60%);transform:translateX(-100%)}
+.book-card:hover .book-cover:after,.project figure:hover:after{transition:transform .88s ease;transform:translateX(100%)}
+#contact .letter,#contact .word{display:inline-block}
+#contact .word{white-space:nowrap}
+#contact h2{overflow-wrap:anywhere}
+#contact .letter{animation:letterWave 6.6s ease-in-out calc(var(--n)*.07s) infinite both}
+#contact .btn{overflow:hidden}
+#contact .btn:hover svg,#contact .btn:hover .in{animation:floatIcon .65s ease}
+@keyframes letterWave{0%,18%,100%{transform:translateY(0);color:inherit}8%{transform:translateY(-.105em) rotate(-3deg);color:#ffd790}}
+@keyframes floatIcon{45%{transform:translateY(-4px) rotate(-9deg) scale(1.07)}}
+@media(prefers-reduced-motion:no-preference){
+.signature-slide[aria-hidden=false] #ink-trace path{stroke-dasharray:1 1;animation:signStroke var(--duration) linear var(--start) both}
+.signature-slide[aria-hidden=false] .ink-finish{animation:inkFinish .08s ease 2.76s both}
+@keyframes signStroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes inkFinish{from{opacity:0}to{opacity:1}}
+.filaments g{animation:threads 13s ease-in-out infinite alternate}
+.swipe-gesture{animation:gesture 3.6s ease-in-out infinite}
+@keyframes threads{from{transform:translateY(-2%) rotate(-2deg)}to{transform:translateY(2%) rotate(3deg)}}
+@keyframes gesture{0%,55%,100%{transform:translateX(3px) rotate(7deg)}75%{transform:translateX(-7px) rotate(-14deg)}}
+.reveal-now,#work [role=tabpanel]:not([hidden]){animation:enter .64s cubic-bezier(.2,.65,.3,1) both}
+@keyframes enter{from{opacity:.3;translate:0 16px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:900px){.hero-figure{width:90%}.deck-hint{font-size:.8rem}.photo-tools:not([hidden]){align-items:flex-start}.photo-actions>div{gap:8px}}
+@media(max-width:760px){.hero-figure{width:min(85%,337px);margin:40px auto}.entries p,.entries dd{font-size:1rem}#contact h2{font-size:clamp(2rem,11vw,3.8rem)}#experience .entries{padding-left:21px}#experience article:before{left:-27px}}

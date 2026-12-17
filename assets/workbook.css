@@ -1,0 +1,41 @@
+body[data-workbook-page]{background:#0b1614;display:grid;min-height:100dvh;place-items:center;padding-block:3vh}
+#workbook-fallback a{color:#f2d99c;text-decoration:underline}
+.workbook{width:min(94vw,930px);margin:auto;padding:clamp(16px,3.4vw,34px);background:#11201d;color:#f7f4e8;border:1px solid #3e5b51;border-radius:22px;font:400 1rem/1.55 Inter,Arial,sans-serif;box-shadow:0 22px 70px #0005}
+dialog.workbook{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog.workbook::backdrop{background:#06110ee8;backdrop-filter:blur(5px)}
+body:has(dialog.workbook[open]){overflow:hidden}
+.workbook [hidden]{display:none!important}
+.wb-heading,.wb-actions,.wb-switch,.wb-copy{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wb-heading{justify-content:space-between;color:#edca87;font-size:.85rem}
+.wb-heading span{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.wb-heading button{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff38}
+.workbook h2{font:400 clamp(2.05rem,5vw,3.25rem)/1.12 var(--serif);margin:10px 0 5px;letter-spacing:-.025em}
+.wb-info,.wb-sheet p,.wb-copy span{color:#becfc8;font-size:.88rem}
+.wb-actions{margin:20px 0 12px}
+.wb-actions>*,.wb-copy button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#1a2d28;border:1px solid #afbfae55;border-radius:10px;padding:10px 16px;line-height:1.35;font-size:.91rem;font-weight:600}
+.wb-actions [data-wb=picker],.wb-actions [data-wb=picker][hidden]+a{background:#edca87;color:#171e19}
+.wb-actions>*:hover,.wb-copy button:hover{border-color:#edca87}
+.workbook [role=status]{font-size:.9rem;color:#f2d99c}
+.wb-switch{margin:18px 0 0;gap:16px;border-bottom:1px solid #cee6d72b}
+.wb-switch button{min-height:44px;border-bottom:2px solid transparent;color:#bccfc7;padding:8px 6px;font-size:.93rem;font-weight:600}
+.wb-switch button[aria-pressed=true]{color:#f0ce8e;border-bottom-color:currentColor}
+.wb-sheet h3{font:600 1.2rem/1.35 Inter,Arial,sans-serif;letter-spacing:-.015em;margin:20px 0 6px}
+.wb-scroll{overflow:auto;margin:15px 0;border:1px solid #cde0d12b;border-radius:12px}
+.workbook table{width:100%;font-size:.88rem;margin:0;border-collapse:collapse;color:#d5e0d9}
+.workbook :is(td,th){padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #ffffff12;white-space:pre-line}
+.workbook th{font-weight:600;color:#ebf0e8}
+.workbook thead th{background:#203a31;color:#c8e3d8}
+.workbook tbody tr:last-child>*{border:0}
+.workbook tbody tr:nth-child(even){background:#ffffff03}
+.workbook table[aria-label="Fabric"] tbody tr:last-child>*{background:#d6ac550e;color:#f2d99c}
+.workbook table[aria-label="Timeline"] td:nth-child(2){white-space:nowrap}
+.wb-copy{margin-top:18px}
+.workbook textarea{width:100%;margin-top:10px;white-space:pre;background:#0c1412;color:#f7f4e8;padding:12px;border:1px solid #f4faf332;border-radius:8px}
+@media(max-width:680px){
+ .wb-actions>*{flex:1 1 42%;padding:9px 6px;font-size:.84rem}
+ .wb-switch{gap:4px;justify-content:space-between}
+ .wb-switch button{font-size:.84rem;padding:8px 2px}
+ .workbook table[aria-label="Timeline"]{min-width:675px}
+ .workbook table[aria-label="Fabric"]{min-width:485px}
+ .workbook :is(td,th){padding:9px}
+}

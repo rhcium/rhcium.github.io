@@ -1,0 +1,39 @@
+.app-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.app-actions .btn{min-height:48px}
+.caution{font-size:.91rem;color:#b2c3bb;line-height:1.7;margin-top:20px;max-width:80ch}
+#launch,#refs a,.buft,.app-nav a{color:var(--gold);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#edca877a}
+#launch{display:inline-block;margin-top:20px;font-size:.945rem}
+#refs a{display:block;margin-top:9px}
+.lab-end details strong{display:block;margin-top:14px}
+#chooser button:hover svg,#chooser button[aria-pressed=true] svg{animation:toolDraw .75s ease both}
+@keyframes toolDraw{from{stroke-dasharray:80;stroke-dashoffset:80;transform:scale(.85)}to{stroke-dasharray:80;stroke-dashoffset:0;transform:scale(1)}}
+#readout{position:relative;overflow:hidden}
+#readout:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 15%,#ecdfad10 48%,transparent 65%);animation:scan 8s ease-in-out infinite}
+@keyframes scan{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.suite{font-family:system-ui,sans-serif;min-height:100vh;background:radial-gradient(ellipse at 86% 0,#1e443a,transparent 55%),#0e1614}
+.suite .wrap{padding-top:54px}
+.suite[data-tool]:not([data-tool=""]) .wrap{max-width:925px}
+.suite h1{font-family:Georgia,serif;font-size:clamp(2.45rem,5.5vw,5rem);margin:24px 0;line-height:1.08;text-wrap:balance}
+.suite #workspace,.app-tile{background:#131d1af5;border:1px solid #f7ffef2e;border-radius:18px}
+.suite #chooser[hidden],.app-tile[hidden]{display:none}
+.suite #tool-title{font:600 1.1rem system-ui,sans-serif;color:#f5d490;letter-spacing:0}
+.suite .overall strong{font:500 clamp(2rem,4vw,3.5rem)/1.24 system-ui,sans-serif;letter-spacing:-.04em}
+.app-nav{display:flex;justify-content:space-between;align-items:center;color:var(--dim);gap:14px}
+.credit{background:none;padding:24px 0 45px;margin-top:44px;font-size:.92rem;color:var(--dim)}
+#findApp{max-width:570px;background:#0d1513;padding:16px 20px;margin-top:30px}
+#matches{color:var(--dim);margin-bottom:14px}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.app-tile{display:flex;flex-direction:column;position:relative;padding:24px;gap:6px;transition:transform .2s,background .2s,border-color .2s;animation:tileIn .42s both}
+.app-tile:hover{background:#1a2d27;border-color:#efcf8c;transform:translateY(-4px)}
+.app-tile svg{color:var(--gold);width:33px;height:33px;stroke-width:1.45;margin-bottom:16px}
+.app-tile small{color:#b9d2c9;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+.app-tile strong{font-size:1.48rem;line-height:1.32;letter-spacing:-.03em}
+.app-tile span{color:var(--dim)}
+@keyframes tileIn{from{opacity:.3;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:950px){.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.catalog{grid-template-columns:1fr}.suite .wrap{padding-top:28px}.app-tile{padding:19px 19px 19px 74px}.app-tile svg{position:absolute;left:19px;top:30px}.app-tile strong{font-size:1.3rem}.suite #toolReset{font-size:.86rem}}
+#chooser button[hidden]{display:none}
+#departments{margin:32px 0 16px}
+#departments+.studio{margin-top:0}
+#departments button{font-weight:550}
+#chooser button:not([hidden]){animation:tileIn .32s ease-out}

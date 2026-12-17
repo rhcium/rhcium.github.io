@@ -1,0 +1,57 @@
+/* A common textile backdrop, without a separate tint behind the left column. */
+#experience{background:transparent}
+#experience::before{content:none}
+#experience .silk-field::before{background:linear-gradient(180deg,transparent,#74bc9e0b,transparent)}
+#experience .silk-field svg{mask-image:linear-gradient(90deg,#0008,#0004 18%,#0002 42%,#0002 58%,#0004 82%,#0008)}
+.units-panel,.unit-presets,.result-units,.result-units label{display:flex;align-items:center;flex-wrap:wrap}
+.units-panel{gap:12px 24px;padding:15px 0;margin-bottom:22px;border-block:1px solid var(--rule);color:var(--dim);font-size:.91rem}
+.unit-presets{gap:6px}
+.unit-presets strong,.result-units strong{color:#eceee8;font-size:.89rem;margin-right:6px;font-weight:600}
+.unit-presets button{padding:7px 13px;border-radius:9px;font-size:.88rem;color:#d6e2dc;border:1px solid #ffffff24}
+.unit-presets button[aria-pressed=true]{border-color:#dfbd7880;color:#f3ce8c;background:#f1c47813}
+.unit-presets button:hover{background:#ffffff10}
+.measure-field{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+#tools select.unit-choice{font:550 .84rem/1.3 Inter,Arial,sans-serif;appearance:none;-webkit-appearance:none;color:#f1ce8e;background:#1e3029 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6'%3E%3Cpath d='M1 1l4.5 4L10 1' stroke='%23dfbd78' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 8px center;border:1px solid #ffffff18;padding:0 25px 0 8px;cursor:pointer;min-height:36px;border-radius:7px;width:auto;margin:0;min-width:0}
+#tools select.unit-choice:is(:focus-visible,:hover){outline:1px solid var(--gold);outline-offset:-1px}
+#tools .unitbox select.unit-choice{border-width:0 0 0 1px;border-radius:0 7px 7px 0;min-height:46px;max-width:51%;flex:0 0 auto}
+#tools .unitbox input{min-width:0;flex:1 1 0;width:0}
+#tools .unitbox{min-width:0}
+#tools .unitbox:has([name=limit]){flex-wrap:wrap}
+#tools .unitbox:has([name=limit]) select{max-width:100%;font-size:.79rem}
+#tools .unitbox:has([name=limit]) input{min-width:66px}
+.result-units{margin:18px 0 14px;gap:10px 15px}
+.result-units:empty{display:none}
+.result-units label{color:var(--dim);font-size:.82rem;gap:6px;flex-wrap:wrap}
+#tools .result-units .unit-choice{font-size:.8rem}
+#plan-units{margin-top:-5px}
+#tools #sizes>div{grid-template-columns:35px repeat(2,minmax(0,1fr))}
+#tools .fault{grid-template-columns:minmax(0,1.15fr) minmax(100px,.85fr) minmax(0,1.15fr) 52px 32px}
+#tools .fault .unit-choice{font-size:.8rem;padding-left:6px}
+#tools .fault .measure-field:first-child select{max-width:60%}
+#tools .key b{font-size:clamp(1.6rem,2.5vw,2.4rem)}
+#tools .key{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1140px){
+ #tools #params{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ #tools .fault{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;border-top:1px solid var(--rule);padding-top:12px}
+ #tools .fault .penalty{grid-column:1;grid-row:3}
+ #tools .fault button{grid-column:2;grid-row:3;justify-self:end}
+ #tools .fault>label{grid-row:2;grid-column:1/3}
+ #tools .fault .unit-choice{max-width:55%}
+ #tools #sizes>div{grid-template-columns:28px repeat(2,minmax(0,1fr))}
+ .unit-presets button{font-size:.82rem;padding:8px 10px}
+ .units-panel{font-size:.83rem}
+}
+@media(max-width:550px){
+ #tools #params,#tools #order .grid{grid-template-columns:1fr;gap:12px}
+ #tools .result-units{align-items:stretch;flex-direction:column}
+ #tools .result-units label{justify-content:space-between}
+ #tools .result-units select.unit-choice{min-width:50%;min-height:40px}
+ #tools .unitbox select.unit-choice{max-width:56%}
+ #tools #sizes>div{grid-template-columns:24px minmax(0,1fr);row-gap:6px;margin-bottom:14px}
+ #tools #sizes strong{grid-row:span 2;align-self:start}
+ #tools #sizes .measure-field{grid-column:2}
+ .unit-presets strong{width:100%}
+}
+@media(max-width:400px){#tools .fault{grid-template-columns:1fr 1fr}#tools .fault .measure-field{grid-column:1/3}#tools .fault .penalty,#tools .fault button{grid-row:4}#tools .key{grid-template-columns:1fr}}

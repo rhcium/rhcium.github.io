@@ -1,0 +1,191 @@
+/* Reflections are decorative layers so they never intercept a click. */
+.glass {
+  position:relative;isolation:isolate;
+  --mx:28%;--my:30%;
+  border:1px solid #ddfff43d;
+  background:linear-gradient(115deg,#e7fff615,transparent 34%,#f5db9c0b 88%,#fcfff918),#112420e8;
+  box-shadow:inset 0 1px 0 #ffffff42,inset 0 -1px 0 #bed2c42b,inset 1px 0 2px #fff2,0 10px 32px #0004;
+}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .glass {background:linear-gradient(118deg,#dffbef15,transparent 35%,#f2ce8808 77%,#d6fffb14),#0e201cd1;
+    -webkit-backdrop-filter:blur(28px) saturate(165%);backdrop-filter:blur(28px) saturate(165%)}
+}
+.glass::before,.glass::after{position:absolute;content:"";inset:0;border-radius:inherit;z-index:-1;pointer-events:none}
+.glass::before{background:radial-gradient(230px 95px at var(--mx) var(--my),#dcfff426,transparent 95%);opacity:.1;transition:opacity .35s}
+.glass::after{background:linear-gradient(109deg,transparent 39%,#b9f5ef0d 45%,#ffffff15 48%,#ffecbd0e 50%,transparent 57%);background-size:300% 100%;animation:glint 13s ease-in-out infinite}
+.glass.tracking::before{opacity:1}
+@keyframes glint{0%,64%{background-position:100% 0}98%,100%{background-position:0% 0}}
+.bar.glass{border-radius:24px;transition:border-color .3s,box-shadow .3s}
+.bar.glass:hover{border-color:#cef9e965;box-shadow:inset 0 1px 0 #fff6,0 10px 38px #0005}
+#site-nav a{color:#d7e3de}
+#site-nav .nav-contact{color:#241c10}
+@media(min-width:761px){
+  #site-nav{position:relative;isolation:isolate}
+  #site-nav .lens{position:absolute;left:0;top:0;pointer-events:none;z-index:-1;height:var(--lh,40px);width:var(--lw,0);transform:translate3d(var(--lx,0),var(--ly,0),0);border-radius:14px;opacity:0;
+    background:linear-gradient(155deg,#e7fff624,#d7fff40a 60%,#ffe4a621);border:1px solid #eaffe529;
+    box-shadow:inset 0 1px 1px #ffffff40,inset 0 -1px 0 #e2f8f13d,0 2px 9px #05181033;
+    transition:transform .41s cubic-bezier(.22,.91,.28,1.12),width .36s ease,height .25s ease,opacity .2s}
+  #site-nav .lens.on{opacity:1}
+  #site-nav:has(.lens) a:not(.nav-contact){background:none;box-shadow:none}
+  #site-nav a[aria-current]:not(.nav-contact){color:#fff5ce}
+  #site-nav .nav-contact{box-shadow:inset 0 1px 1px #fff8,0 2px 14px #ffdf8620}
+}
+.facts{isolation:isolate;position:relative;overflow:hidden;background:#0c1614;padding-block:18px;border-color:#b3d3bf1a}
+.facts:before{position:absolute;content:"";inset:-45px -8%;z-index:-1;background:linear-gradient(95deg,#0c1916c9,#0c191666,#0c1916a1),url(textile-study.webp) 50% 51%/cover;animation:fabricDrift 17s alternate ease-in-out infinite}
+.facts .wrap.glass{padding:27px 3%;border-radius:26px;background-color:#12262094}
+.facts .wrap>div{transition:transform .34s ease;min-width:0}
+.facts .wrap>div:hover{transform:translateY(-3px)}
+.facts .wrap>div+div{padding-left:clamp(20px,3vw,51px)}
+.facts strong{font:650 clamp(1rem,1.3vw,1.12rem)/1.45 Manrope,Inter,sans-serif;letter-spacing:-.015em}
+.facts span{color:#d1ddd6;margin-top:3px}
+.facts svg{filter:drop-shadow(0 0 9px #ffd38b36)}
+@keyframes fabricDrift{from{transform:translate3d(-4%,0,0) scale(1.04)}to{transform:translate3d(4%,2%,0) scale(1.09)}}
+/* Keep section text over a high contrast surface. */
+main{background:radial-gradient(ellipse 55% 12% at 10% 19%,#213a313f,transparent),#0d1312}
+#experience,#education,#hobby,#contact{isolation:isolate;position:relative}
+#experience{background:radial-gradient(ellipse at 12% 24%,#233b3155,transparent 48%),#111b19}
+#experience:before,#education:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#experience:before{background:url(textile-study.webp) left 40%/65% auto no-repeat;opacity:.115;mask-image:linear-gradient(90deg,#000,transparent 58%)}
+#education:before{content:none}
+#experience .split,#education.split{grid-template-columns:minmax(0,35fr) minmax(0,59fr);gap:6%;padding-block:clamp(68px,7vw,106px)}
+#experience h2,#education h2{font:400 clamp(3.3rem,5.25vw,5.45rem)/1.015 var(--serif);letter-spacing:-.032em;color:#fcf8ec;margin:16px 0 0}
+#experience h2 span,#education h2 span{display:block;color:#dfebde}
+#experience h3,#education h3{font:650 clamp(1.35rem,1.8vw,1.8rem)/1.28 Manrope,Inter,sans-serif;letter-spacing:-.026em}
+#experience .entries p,#education .entries p,#education dd{font:400 clamp(1rem,1.04vw,1.067rem)/1.73 Inter,sans-serif;letter-spacing:0;color:#c8d3ce;max-width:65ch}
+#experience .entries article+article,#education .entries article+article{margin-top:29px;padding-top:29px}
+#experience .meta{letter-spacing:.085em;font-size:.81rem;line-height:1.55;margin-bottom:11px}
+#experience .entries p,#education .entries p{margin-top:10px}
+#experience .entries{padding-left:30px}
+#experience article:before{left:-36px;top:5px}
+#experience article+article:before{top:34px}
+#experience article:last-child{z-index:2}
+#outlier{display:inline-flex;align-items:center;gap:10px;letter-spacing:inherit;border-bottom:1px dashed #e8d79d91;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#outlier svg{color:var(--gold);width:19px;height:19px;transition:transform .25s}
+#outlier:is(:hover,[aria-expanded=true]){color:var(--gold)}
+#outlier[aria-expanded=true] svg{transform:rotate(-12deg) scale(1.12)}
+#company-note{position:absolute;left:0;bottom:calc(100% - 46px);width:min(100%,330px);font:500 .94rem/1.55 Inter,sans-serif;background:#233b33;color:#f1f6ed;z-index:4;border:1px solid #dcfbe347;border-radius:14px;box-shadow:0 12px 32px #0006;padding:14px 18px;pointer-events:none;animation:noteIn .22s both}
+@keyframes noteIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.edu-label{display:inline-flex;align-items:center;gap:12px}
+.edu-symbol{stroke:var(--gold);stroke-width:1.65;overflow:visible}
+.crest{width:38px;height:38px;filter:drop-shadow(0 4px 8px #edca8740)}
+#education h3{gap:15px;align-items:center}
+#education h3 .edu-symbol{width:36px;height:36px;stroke-width:1.65;margin:0;animation:buoy 5s ease-in-out infinite}
+#education .entries article:nth-child(2) svg{animation-delay:-1.25s}
+#education .entries article:nth-child(3) svg{animation-delay:-2.5s}
+#education .entries article:last-child h3 svg{animation-delay:-3.75s}
+#education .college .tassel{transform-origin:35px 16px}
+#education .study .page-leaf{transform-origin:20px 20px;animation:flip 6s ease-in-out infinite}
+.diploma .seal{transform-origin:28px 25px;animation:seal 4.8s infinite ease-in-out}
+.crest-stitch,.reports .dots{animation:illuminate 3.5s infinite}
+@keyframes buoy{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-3px) rotate(3deg)}}
+@keyframes seal{0%,60%,100%{transform:rotate(0)}77%{transform:rotate(13deg)}89%{transform:rotate(-9deg)}}
+#education .entries article:not(.skills)>p,#education .schools .meta{margin-left:51px}
+#education .schools .meta{margin-bottom:0;color:#e1bf80;letter-spacing:.12em}
+.buft{text-underline-offset:.23em}
+.buft:hover{color:#ffe8b5}
+#skill-label{min-width:0;overflow-wrap:anywhere}
+.skill-word,.skill-char{display:inline-block}
+.skill-word{white-space:nowrap}
+.skill-char{animation:keyStroke 7s ease-in-out calc(var(--index)*.052s) infinite}
+@keyframes keyStroke{0%,14%,100%{transform:none}7%{transform:translateY(-3px);color:#f0cd8b}}
+.skills dl{margin-top:24px;padding:0 22px;border:1px solid #b3dec82d;background:linear-gradient(115deg,#25483961,#13201e94);box-shadow:inset 0 1px #fff1;border-radius:18px}
+.skills dl>div{margin:0;align-items:center;grid-template-columns:140px 1fr;gap:16px;padding:20px 0}
+.skills dl>div+div{border-top:1px solid #deffed1c}
+.skills dt{display:flex;align-items:center;gap:11px;font:600 1rem/1.4 Manrope,Inter,sans-serif}
+.skill-icon{width:26px;height:26px;color:#9fd6ba;stroke:currentColor;stroke-width:2;transition:transform .35s}
+.skills dl>div:hover .skill-icon{transform:translateY(-2px) rotate(-6deg)}
+#education .skills dd{line-height:1.58}
+#hobby{background:linear-gradient(90deg,#102820f2,#142d25e8 68%,#132920de),url(textile-study.webp) center 56%/cover;border-color:#99beaa38}
+#hobby .book-card{display:flex;flex-direction:column;height:100%;background:linear-gradient(145deg,#233b32ed,#152c24ef);border:1px solid #91b39d48;border-radius:16px;padding:clamp(.8rem,1.38vw,1.2rem);transition:transform .35s,border-color .35s}
+#hobby .book-card:hover{transform:translateY(-4px);border-color:#e9ca8b88}
+#hobby .book-cover{height:clamp(9.25rem,14vw,12.5rem);padding:5px 0 10px;background:radial-gradient(ellipse at 50% 82%,#51685244,transparent 70%);grid-template-rows:minmax(0,1fr)}
+#hobby .book-cover img{height:100%;width:auto;max-width:100%;aspect-ratio:auto;object-fit:contain;min-height:0}
+#hobby .book-title{font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:1.05rem;line-height:1.35}
+#hobby .book-author{color:#c5d5cd}
+#contact{overflow:hidden;background:#0c1b16}
+.contact-cloth,#contact:before,#contact:after{position:absolute;pointer-events:none;inset:0}
+.contact-cloth{inset:-12%;z-index:-3;background:url(textile-study.webp) center 55%/cover;animation:fabricDrift 18s ease-in-out infinite alternate}
+#contact:before{content:"";z-index:-2;background:linear-gradient(100deg,#0c1e19f5,#102820ce 55%,#0d211b55)}
+#contact:after{content:"";z-index:-1;background:radial-gradient(400px 240px at var(--mx,80%) var(--my,70%),#f6df9620,transparent);opacity:.28;transition:opacity .3s}
+#contact.tracking:after{opacity:1}
+#contact .btn,#contact .bottom a{position:relative;translate:var(--dx,0) var(--dy,0);transition:translate .24s ease-out,transform .24s,background .24s,box-shadow .24s,border-color .24s}
+#contact .btn:after{content:"";pointer-events:none;position:absolute;inset:0;transform:translateX(-115%);background:linear-gradient(112deg,transparent 20%,#fff4 46%,transparent 65%)}
+#contact .btn:is(:hover,:focus-visible,:active):after{transform:translateX(115%);transition:transform .63s}
+#contact .btn:active{transform:scale(.97)}
+#contact .bottom a:after{content:"";height:1px;background:var(--gold);position:absolute;inset:auto 0 0 0;transform:scaleX(0);transition:transform .3s}
+#contact .bottom a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+@media(max-width:1050px){
+  .facts .wrap.glass{padding:24px 2%}
+  .facts .wrap>div+div{padding-left:16px}
+  .facts .wrap>div{gap:11px}
+  .facts strong{font-size:.94rem}
+  .facts span{font-size:.86rem}
+  #experience .split,#education.split{grid-template-columns:minmax(0,34fr) minmax(0,61fr);gap:5%}
+  .skills dl>div{grid-template-columns:124px 1fr;gap:14px}
+}
+@media(max-width:860px){
+  .skills dl>div{grid-template-columns:1fr;gap:8px}
+  #experience h2,#education h2{font-size:clamp(3rem,6vw,3.4rem)}
+}
+@media(max-width:760px){
+  .bar.glass{border-radius:19px}
+  .facts .wrap.glass{padding:4px 22px}
+  .facts .wrap>div,.facts .wrap>div+div{padding:15px 0;gap:18px}
+  .facts strong{font-size:1.03rem}
+  #experience h2,#education h2{font-size:clamp(2.7rem,10.8vw,4.15rem);line-height:1.07}
+  #experience h2 span,#education h2 span{display:inline}
+  #education h3 .edu-symbol{width:30px;height:30px}
+  #education h3{gap:11px}
+  #education .entries article:not(.skills)>p,#education .schools .meta{margin-left:0}
+  #experience .entries{padding-left:21px}
+  #experience article:before{left:-27px}
+  #experience .meta{font-size:.78rem}
+  .skills dl{padding-inline:17px}
+  .skills dl>div{padding-block:15px}
+  #hobby .book-cover{height:clamp(118px,38vw,185px)}
+  #hobby .book-title{font-size:.98rem}
+}
+@media(max-width:390px){#education h3,#experience h3{font-size:1.22rem}.skill-word{white-space:normal}#hobby .book-title{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){
+  .glass:before,#contact:after{display:none}
+  #contact .btn:hover,.facts .wrap>div:hover,#hobby .book-card:hover{transform:none}
+}
+@media(prefers-reduced-transparency:reduce){.glass,.facts .wrap.glass{background:#172a24;backdrop-filter:none}}
+@media(max-width:760px){#site-nav .lens{display:none}}
+
+/* Clip the glow alone so sticky headings and tooltips can extend freely. */
+#workspace{position:relative;isolation:isolate}
+.pointer-light{
+  position:absolute;inset:0;z-index:1;overflow:hidden;
+  pointer-events:none;user-select:none;mix-blend-mode:screen;
+  opacity:0;transition:opacity .42s ease-out;
+}
+.pointer-light::before{
+  content:"";position:absolute;top:0;left:0;pointer-events:none;
+  width:clamp(390px,44vw,620px);aspect-ratio:1;
+  transform:translate3d(var(--mx,0px),var(--my,0px),0) translate(-50%,-50%);
+  background:radial-gradient(circle closest-side,rgba(255,215,140,.21),
+    rgba(241,205,136,.12) 22%,rgba(92,207,165,.085) 50%,rgba(92,207,165,0) 100%);
+}
+.tracking>.pointer-light{opacity:1;transition-duration:.14s}
+/* Keep the readout legible. Resume its sheen only once the spotlight has faded. */
+#workspace #readout::after{transition:opacity .2s ease .42s}
+#workspace.tracking #readout::after{opacity:0;transition:none}
+#workspace #readout[aria-busy=true]{opacity:1}
+@media(prefers-reduced-motion:reduce){.pointer-light{display:none}}
+
+/* Track in viewport coordinates. Leave a soft afterglow on short taps. */
+.touch-light{
+  position:fixed;top:0;left:0;z-index:500;
+  width:clamp(240px,72vw,360px);aspect-ratio:1;
+  pointer-events:none;user-select:none;mix-blend-mode:screen;
+  transform:translate3d(-110%,-110%,0);
+  background:radial-gradient(circle closest-side,
+    rgba(255,224,160,.31),rgba(246,207,131,.19) 24%,
+    rgba(98,216,174,.11) 52%,rgba(98,216,174,0) 100%);
+  opacity:0;transition:opacity .48s ease-out;
+}
+.touch-light.on{opacity:1;transition:none}
+@media print,(prefers-reduced-motion:reduce),(forced-colors:active){
+  .touch-light{display:none}
+}

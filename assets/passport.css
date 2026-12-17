@@ -1,0 +1,25 @@
+.photo-actions{min-width:0}
+.photo-actions .drag-photo-hint,.photo-page .drag-photo-hint{cursor:grab;user-select:none;-webkit-user-drag:element;text-decoration:underline dotted;text-underline-offset:3px;color:#edca87;margin-left:.4em;padding:3px 0}
+.photo-actions .drag-photo-hint:active,.photo-page .drag-photo-hint:active{cursor:grabbing}
+.photo-actions .photo-status,.passport-viewer .photo-status{margin-top:6px;line-height:1.45;color:#fae3b8}
+.photo-actions .photo-recover,.passport-viewer a{color:#f3d69c;text-decoration:underline;text-underline-offset:3px;font-weight:600;font-size:.9rem}
+.passport-viewer a{display:inline-block;padding:9px 10px 8px 0}
+.photo-recover[hidden]{display:none}
+.passport-viewer .passport-large,.photo-page img{user-select:auto;cursor:grab;-webkit-user-drag:element;-webkit-touch-callout:default}
+.glass-pad[data-portrait]:not(.turning) .signature-slide{pointer-events:none}
+@media(any-hover:hover) and (any-pointer:fine){
+ .glass-pad[data-portrait] .page-handle{pointer-events:none}
+ .glass-pad[data-portrait] .hero-portrait{pointer-events:auto;cursor:grab;-webkit-user-drag:element;user-select:auto}
+}
+.photo-page{margin:0;color:#eff6f1;background:#0d1916;font:1rem/1.6 Inter,Arial,sans-serif}
+.photo-page main{width:min(92%,860px);display:grid;gap:clamp(20px,5vw,54px);grid-template-columns:44% 1fr;align-items:center;margin:clamp(24px,9vh,96px) auto}
+.photo-page img{width:100%;height:auto;display:block;border-radius:12px}
+.photo-page h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;letter-spacing:-.035em;margin:18px 0 12px}
+.photo-page p{color:#c4d7ce}
+.photo-page a{color:#efd296;text-underline-offset:4px}
+.photo-page button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+.photo-page .photo-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.photo-page .photo-buttons>*{color:#fff;border:1px solid #7c998b;padding:10px 16px;border-radius:10px;text-decoration:none;font-size:.95rem;font-weight:600}
+.photo-page a.photo-download{background:#edca87;color:#13241e;border-color:#edca87}
+.photo-page .photo-status{color:#ffe6b7}
+@media(max-width:650px){.photo-page main{grid-template-columns:1fr;max-width:420px}.photo-page img{width:auto;height:auto;max-width:100%;max-height:43vh;justify-self:center}}

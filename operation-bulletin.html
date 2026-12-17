@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Operation Bulletin · Textile Desk</title>
+<link rel="stylesheet" href="./assets/report-page.css?v=26">
+<script src="./assets/report-actions.js?v=26" defer></script>
+<script src="./assets/report-page.js?v=26" defer></script>
+</head><body>
+<header>
+ <div class="headline"><a href="./#bulletin">← Textile Desk</a><span>Operation Bulletin</span></div>
+ <div id="controls" hidden>
+  <a id="save" download="operation-bulletin.pdf" class="gold">Download PDF</a>
+  <button type="button" id="print">Print now</button>
+  <a id="view" target="_blank" rel="noopener">Open PDF ↗</a>
+ </div>
+ <p id="state" role="status">Preparing the report…</p>
+ <div id="transfer" hidden>
+  <label for="paste">If this tab opened separately, choose Copy report in the original tab, then paste it below.</label>
+  <textarea rows="3" id="paste" autocomplete="off" spellcheck="false"></textarea>
+  <button type="button" id="load">Load my report</button>
+ </div>
+</header>
+<main id="report"></main>
+</body></html>
